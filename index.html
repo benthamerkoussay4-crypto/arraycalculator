@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithm Checkpoint</title>
+</head>
+<body>
+<h2>Algorithm Solutions</h2>
+
+<script>
+
+
+function sumDistinct(set1, set2) {
+    let sum = 0;
+   
+    for (let i = 0; i < set1.length; i++) {
+        if (!set2.includes(set1[i])) {
+            sum += set1[i];
+        }
+    }
+    
+    for (let i = 0; i < set2.length; i++) {
+        if (!set1.includes(set2[i])) {
+            sum += set2[i];
+        }
+    }
+    return sum;
+}
+
+// Example
+let set1 = [3, 1, 7, 9];
+let set2 = [2, 4, 1, 9, 3];
+
+let problem1Result = sumDistinct(set1, set2);
+console.log("Problem 1 Result (Sum of Distinct Elements):", problem1Result);
+
+
+function dot_product(v1, v2, psObj) {
+    psObj.value = 0;
+    for (let i = 0; i < v1.length; i++) {
+        psObj.value += v1[i] * v2[i];
+    }
+}
+
+
+let v1 = [1, 2, 3];
+let v2 = [4, -8, 4];
+
+
+let psObj = {value: 0};
+dot_product(v1, v2, psObj);
+console.log("Problem 2 Dot Product (Procedure):", psObj.value);
+
+
+function checkOrthogonal(vectors) {
+    for (let i = 0; i < vectors.length; i++) {
+        let [vec1, vec2] = vectors[i];
+        let dot = {value: 0};
+        dot_product(vec1, vec2, dot);
+        if (dot.value === 0) {
+            console.log(`Vectors ${i+1} are orthogonal`);
+        } else {
+            console.log(`Vectors ${i+1} are NOT orthogonal`);
+        }
+    }
+}
+
+
+let vectorPairs = [
+    [[1, 0], [0, 1]], 
+    [[1, 2], [2, 1]]  
+];
+
+checkOrthogonal(vectorPairs);
+
+
+function dot_product_func(v1, v2) {
+    let sum = 0;
+    for (let i = 0; i < v1.length; i++) {
+        sum += v1[i] * v2[i];
+    }
+    return sum;
+}
+
+function checkOrthogonalFunc(vectors) {
+    for (let i = 0; i < vectors.length; i++) {
+        let [vec1, vec2] = vectors[i];
+        let dot = dot_product_func(vec1, vec2);
+        if (dot === 0) {
+            console.log(`Vectors ${i+1} are orthogonal (Function)`);
+        } else {
+            console.log(`Vectors ${i+1} are NOT orthogonal (Function)`);
+        }
+    }
+}
+
+checkOrthogonalFunc(vectorPairs);
+
+</script>
+</body>
+</html>
